@@ -444,7 +444,7 @@ main {
 body.dark {
     background-image:
         linear-gradient(rgba(10, 18, 36, 0.8), rgba(10, 18, 36, 0.8)),
-        url("Background.png");
+        url("Dark.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -477,3 +477,187 @@ body.dark main {
     0%, 100% { opacity: 1; }
     50% { opacity: 0.6; }
 }
+
+#date {
+    font-size: 18px;
+    margin-top: 4px;
+}
+
+/* Day-part themes for the greeting headings */
+#morning, #afternoon, #evening, #night {
+    display: none;
+    width: fit-content;
+    margin: 0 auto 10px;
+    padding: 8px 24px;
+    border-radius: 14px;
+}
+
+body.part-morning #morning {
+    display: block;
+    background-image: linear-gradient(to bottom, #ffe97a, #ffb700);
+    color: #5a4a00;
+}
+
+body.part-afternoon #afternoon {
+    display: block;
+    background-image: linear-gradient(to bottom, #ff9a8a, #e0245e);
+    color: #ffffff;
+}
+
+body.part-evening #evening {
+    display: block;
+    background-image: linear-gradient(to bottom, #ff7e3c, #c2185b);
+    color: #ffffff;
+}
+
+body.part-night #night {
+    display: block;
+    background-image: linear-gradient(to bottom, #5a7bff, #0d1b4a);
+    color: #ffffff;
+}
+
+/* Stars only for evening and night; evening shows just a few */
+body.part-morning #stars,
+body.part-afternoon #stars {
+    display: none;
+}
+
+body.part-evening #stars span:nth-child(n+11) {
+    opacity: 0;
+    animation: none;
+}
+
+/* Dark mode: greetings stay plain, no themed boxes */
+body.dark #morning,
+body.dark #afternoon,
+body.dark #evening,
+body.dark #night {
+    background-image: none;
+    background-color: transparent;
+    color: inherit;
+    padding: 0;
+    border-radius: 0;
+}
+
+/* Day-part themes paint the page background, not the heading box */
+#morning, #afternoon, #evening, #night {
+    padding: 0;
+    border-radius: 0;
+    background-image: none;
+    background-color: transparent;
+    margin: 0 auto 8px;
+}
+
+body.part-morning #morning { color: #5a4a00; }
+body.part-afternoon #afternoon { color: #ffffff; }
+body.part-evening #evening { color: #ffffff; }
+body.part-night #night { color: #ffffff; }
+
+body.part-morning {
+    background-image:
+        linear-gradient(rgba(255, 236, 150, 0.2), rgba(255, 183, 0, 0.2)),
+        url("Morning.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+body.part-afternoon {
+    background-image:
+        linear-gradient(rgba(224, 36, 94, 0.2), rgba(224, 36, 94, 0.2)),
+        url("Afternoon.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+body.part-evening {
+    background-image:
+        linear-gradient(rgba(255, 126, 60, 0.2), rgba(192, 24, 91, 0.25)),
+        url("Evening.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+body.part-night {
+    background-image:
+        linear-gradient(rgba(93, 123, 255, 0.2), rgba(13, 27, 74, 0.35)),
+        url("Night.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Dark mode keeps its own background, ignoring the day-part paint */
+body.dark {
+    background-image:
+        linear-gradient(rgba(10, 18, 36, 0.8), rgba(10, 18, 36, 0.8)),
+        url("Dark.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Full themes per day part. :not(.dark) keeps dark mode untouched. */
+
+/* Morning: yellow */
+body.part-morning:not(.dark) header { background-image: linear-gradient(to bottom, #ffe08a, #f7b500); }
+body.part-morning:not(.dark) .time { background-color: #8a6d00; border-color: #f7c948; color: #fff8dc; }
+body.part-morning:not(.dark) .Box1 { background-image: linear-gradient(to bottom, #f7c948, #8a6d00); }
+body.part-morning:not(.dark) .TodoList { background-color: #9b7a10; border-color: #f7c948; color: #fff8dc; }
+body.part-morning:not(.dark) .quick-links { background-color: #b8901d; border-color: #ffe08a; color: #fff8dc; }
+body.part-morning:not(.dark) .start { background-image: linear-gradient(to bottom, #ffe08a, #f7c948); color: #4a3b00; border-color: #8a6d00; }
+body.part-morning:not(.dark) .pause, body.part-morning:not(.dark) .reset { background-color: #f7c948; color: #4a3b00; border-color: #8a6d00; }
+body.part-morning:not(.dark) .done, body.part-morning:not(.dark) #undoLink,
+body.part-morning:not(.dark) .link-remove, body.part-morning:not(.dark) #saveName,
+body.part-morning:not(.dark) #renameName, body.part-morning:not(.dark) #modeToggle,
+body.part-morning:not(.dark) #setMinutes { background-color: #ffe08a; color: #4a3b00; border-color: #8a6d00; }
+body.part-morning:not(.dark) .ask { background-color: #7a5c00; }
+
+/* Afternoon: red */
+body.part-afternoon:not(.dark) header { background-image: linear-gradient(to bottom, #ff6f91, #c2185b); }
+body.part-afternoon:not(.dark) .time { background-color: #7a0c2f; border-color: #ff6f91; color: #ffffff; }
+body.part-afternoon:not(.dark) .Box1 { background-image: linear-gradient(to bottom, #e0245e, #7a0c2f); }
+body.part-afternoon:not(.dark) .TodoList { background-color: #8e1038; border-color: #ff6f91; color: #ffffff; }
+body.part-afternoon:not(.dark) .quick-links { background-color: #a3133f; border-color: #ff8fae; color: #ffffff; }
+body.part-afternoon:not(.dark) .start { background-image: linear-gradient(to bottom, #ff6f91, #e0245e); color: #ffffff; border-color: #7a0c2f; }
+body.part-afternoon:not(.dark) .pause, body.part-afternoon:not(.dark) .reset { background-color: #e0245e; color: #ffffff; border-color: #7a0c2f; }
+body.part-afternoon:not(.dark) .done, body.part-afternoon:not(.dark) #undoLink,
+body.part-afternoon:not(.dark) .link-remove, body.part-afternoon:not(.dark) #saveName,
+body.part-afternoon:not(.dark) #renameName, body.part-afternoon:not(.dark) #modeToggle,
+body.part-afternoon:not(.dark) #setMinutes { background-color: #ff6f91; color: #ffffff; border-color: #7a0c2f; }
+body.part-afternoon:not(.dark) .ask { background-color: #5c0a22; }
+
+/* Evening: orange-red */
+body.part-evening:not(.dark) header { background-image: linear-gradient(to bottom, #ffa45c, #c2185b); }
+body.part-evening:not(.dark) .time { background-color: #8e1440; border-color: #ffa45c; color: #ffffff; }
+body.part-evening:not(.dark) .Box1 { background-image: linear-gradient(to bottom, #ff7e3c, #8e1440); }
+body.part-evening:not(.dark) .TodoList { background-color: #7a1030; border-color: #ffa45c; color: #ffffff; }
+body.part-evening:not(.dark) .quick-links { background-color: #8e2040; border-color: #ffb37a; color: #ffffff; }
+body.part-evening:not(.dark) .start { background-image: linear-gradient(to bottom, #ffa45c, #ff7e3c); color: #4a1400; border-color: #8e1440; }
+body.part-evening:not(.dark) .pause, body.part-evening:not(.dark) .reset { background-color: #ff7e3c; color: #4a1400; border-color: #8e1440; }
+body.part-evening:not(.dark) .done, body.part-evening:not(.dark) #undoLink,
+body.part-evening:not(.dark) .link-remove, body.part-evening:not(.dark) #saveName,
+body.part-evening:not(.dark) #renameName, body.part-evening:not(.dark) #modeToggle,
+body.part-evening:not(.dark) #setMinutes { background-color: #ffa45c; color: #4a1400; border-color: #8e1440; }
+body.part-evening:not(.dark) .ask { background-color: #6b0f2e; }
+
+/* Night: blue */
+body.part-night:not(.dark) header { background-image: linear-gradient(to bottom, #5a7bff, #0d1b4a); }
+body.part-night:not(.dark) .time { background-color: #0d1b4a; border-color: #5a7bff; color: #e8f0ff; }
+body.part-night:not(.dark) .Box1 { background-image: linear-gradient(to bottom, #2a3d8f, #0d1b4a); }
+body.part-night:not(.dark) .TodoList { background-color: #16255e; border-color: #5a7bff; color: #e8f0ff; }
+body.part-night:not(.dark) .quick-links { background-color: #1c2f6e; border-color: #8fa8ff; color: #e8f0ff; }
+body.part-night:not(.dark) .start { background-image: linear-gradient(to bottom, #5a7bff, #2a3d8f); color: #ffffff; border-color: #0d1b4a; }
+body.part-night:not(.dark) .pause, body.part-night:not(.dark) .reset { background-color: #2a3d8f; color: #ffffff; border-color: #0d1b4a; }
+body.part-night:not(.dark) .done, body.part-night:not(.dark) #undoLink,
+body.part-night:not(.dark) .link-remove, body.part-night:not(.dark) #saveName,
+body.part-night:not(.dark) #renameName, body.part-night:not(.dark) #modeToggle,
+body.part-night:not(.dark) #setMinutes { background-color: #5a7bff; color: #ffffff; border-color: #0d1b4a; }
+body.part-night:not(.dark) .ask { background-color: #0a1638; }

@@ -1,7 +1,14 @@
-// Clock in the header
+// Clock and date in the header, greeting by time of day
 function updateTime() {
-    const clock = document.getElementById("clock");
-    clock.textContent = new Date().toLocaleTimeString();
+    const now = new Date();
+    document.getElementById("clock").textContent = now.toLocaleTimeString();
+    document.getElementById("date").textContent = now.toLocaleDateString(undefined, {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+    });
+    updateGreeting();
 }
 setInterval(updateTime, 1000);
 updateTime();
@@ -273,23 +280,40 @@ modeButton.addEventListener("click", () => {
     localStorage.setItem("mode", dark ? "dark" : "light");
 });
 
-// Custom name greeting (saved in localStorage, asked first)
-const greeting = document.getElementById("greeting");
+// Custom name greeting, picked by the time of day (saved in localStorage)
 const nameInput = document.getElementById("nameInput");
 const saveNameButton = document.getElementById("saveName");
 const renameNameButton = document.getElementById("renameName");
+
+function updateGreeting() {
+    const hour = new Date().getHours();
+    let part = "night";
+    if (hour < 12) part = "morning";
+    else if (hour < 17) part = "afternoon";
+    else if (hour < 21) part = "evening";
+
+    const savedName = localStorage.getItem("name");
+    const namePart = savedName ? ", " + savedName : "";
+
+    ["morning", "afternoon", "evening", "night"].forEach((key) => {
+        const heading = document.getElementById(key);
+        heading.style.display = key === part ? "block" : "none";
+        heading.textContent = "Good " + key + namePart + "!";
+        document.body.classList.toggle("part-" + key, key === part);
+    });
+}
 
 function showGreeting() {
     const savedName = localStorage.getItem("name");
     if (savedName) {
         document.body.classList.add("named");
-        greeting.textContent = "Hello, " + savedName + "!";
         nameInput.style.display = "none";
         saveNameButton.style.display = "none";
         renameNameButton.style.display = "inline-block";
     } else {
         renameNameButton.style.display = "none";
     }
+    updateGreeting();
 }
 
 saveNameButton.addEventListener("click", () => {
