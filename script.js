@@ -53,6 +53,7 @@ function startTimer() {
         if (secondsLeft <= 0) {
             secondsLeft = 0;
             stopTimer();
+            startAlarm();
         }
         showTimer();
         saveTimer();
@@ -365,3 +366,20 @@ for (let i = 0; i < 60; i++) {
     star.style.animationDelay = Math.random() * 3 + "s";
     starsBox.appendChild(star);
 }
+
+// Alarm sound: plays Alarm.mp3 in a loop until turned off
+const alarmOffButton = document.getElementById("alarmOff");
+const alarmSound = new Audio("Alarm.mp3");
+alarmSound.loop = true;
+
+function startAlarm() {
+    alarmSound.currentTime = 0;
+    alarmSound.play().catch(() => {});
+    alarmOffButton.style.display = "inline-block";
+}
+
+alarmOffButton.addEventListener("click", () => {
+    alarmSound.pause();
+    alarmSound.currentTime = 0;
+    alarmOffButton.style.display = "none";
+});

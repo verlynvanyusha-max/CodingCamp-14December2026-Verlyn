@@ -682,3 +682,24 @@ body.dark #stars span:nth-child(n+11) {
     opacity: 0.2;
     animation: twinkle 2s infinite;
 }
+
+/* Alarm off button */
+#alarmOff {
+    display: none;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px 18px;
+    border: 2px solid #5087ff;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #1c687a;
+    font-size: 16px;
+    cursor: pointer;
+    z-index: 20;
+}
+
+#alarmOff:hover {
+    background-color: #4a90d9;
+    color: #ffffff;
+}
