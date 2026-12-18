@@ -495,24 +495,28 @@ body.dark main {
 body.part-morning #morning {
     display: block;
     background-image: linear-gradient(to bottom, #ffe97a, #ffb700);
+    border-radius: 14px;
     color: #5a4a00;
 }
 
 body.part-afternoon #afternoon {
     display: block;
     background-image: linear-gradient(to bottom, #ff9a8a, #e0245e);
+    border-radius: 14px;
     color: #ffffff;
 }
 
 body.part-evening #evening {
     display: block;
     background-image: linear-gradient(to bottom, #ff7e3c, #c2185b);
+    border-radius: 14px;
     color: #ffffff;
 }
 
 body.part-night #night {
     display: block;
     background-image: linear-gradient(to bottom, #5a7bff, #0d1b4a);
+    border-radius: 14px;
     color: #ffffff;
 }
 
