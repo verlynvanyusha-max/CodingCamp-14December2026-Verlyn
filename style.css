@@ -672,3 +672,13 @@ body.part-night:not(.dark) .ask { background-color: #0a1638; }
 body.dark .Box1 {
     outline: 3px solid #766bdb;
 }
+
+/* Dark mode always shows the full star field */
+body.dark #stars {
+    display: block;
+}
+
+body.dark #stars span:nth-child(n+11) {
+    opacity: 0.2;
+    animation: twinkle 4s infinite;
+}
