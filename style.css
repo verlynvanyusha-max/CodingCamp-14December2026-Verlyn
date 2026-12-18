@@ -206,6 +206,7 @@ main {
 #timer {
     font-size: 48px;
     font-weight: bold;
+    color: #ffffff;
 }
 
 .start, .pause, .reset {
@@ -666,3 +667,8 @@ body.part-night:not(.dark) .link-remove, body.part-night:not(.dark) #saveName,
 body.part-night:not(.dark) #renameName, body.part-night:not(.dark) #modeToggle,
 body.part-night:not(.dark) #setMinutes { background-color: #5a7bff; color: #ffffff; border-color: #0d1b4a; }
 body.part-night:not(.dark) .ask { background-color: #0a1638; }
+
+/* Dark mode only: focus timer outline */
+body.dark .Box1 {
+    outline: 3px solid #766bdb;
+}
