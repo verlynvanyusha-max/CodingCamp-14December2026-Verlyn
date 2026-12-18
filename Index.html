@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>CodingCamp-batch-Verlyn</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
+        
+    </head>
+    <body>
+        <div id="stars"></div>
+        <header>
+            <h1 id="greeting">Hello!</h1>
+            <div class="time">
+                <p id="clock">Time</p>
+            </div>
+            <input type="text" id="nameInput" placeholder="Type your name">
+            <button id="saveName">Save name</button>
+            <button id="modeToggle">Dark</button>
+        </header>
+
+        <main>
+            <div class="Box1">
+                <div class="focus-timer">
+                    <h2 class="focus-timer">Focus Timer</h2>
+                </div>
+                <div class="timer">
+                    <p id="timer">25:00</p>
+                    <button class="start">Start</button>
+                    <br>
+                    <button class="pause">Pause</button>
+                    <br>
+                    <button class="reset">Reset</button>
+                    <br>
+                    <input type="number" id="minutesInput" min="1" value="25">
+                    <button id="setMinutes">Set</button>
+                </div>
+            </div>
+            <div class="TodoList">
+                <h2>To-Do List</h2>
+                <div class="todo">
+                    <input type="text" id="taskInput" placeholder="Add a task">
+                    <button id="addTask">Add</button>
+                    <ul id="taskList"></ul>
+                </div>
+                <div class="quick-links">
+                    <p>Quick Links:</p>
+                        <input type="text" id="linkName" placeholder=" Link Name">
+                        <input type="text" id="linkUrl" placeholder="URL">
+                        <button id="addLink">Add Link</button>
+                    <button id="undoLink" class="undo">Undo</button>
+                        <ul id="linkList"></ul>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 CodingCamp-batch-Verlyn</p>
+        </footer>
+        <div class="ask" id="askBox">
+            <p id="askText"></p>
+            <button id="askYes">Yes</button>
+            <button id="askNo">No</button>
+        </div>
+        <script src="script.js"></script>
+    </body>
+</html>
