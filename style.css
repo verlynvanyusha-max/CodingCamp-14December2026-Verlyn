@@ -361,7 +361,7 @@ body.dark .ask {
     border-radius: 5px;
 }
 
-#saveName {
+#saveName, #renameName {
     padding: 4px 14px;
     margin-left: 6px;
     border: 2px solid #5087ff;
@@ -371,7 +371,11 @@ body.dark .ask {
     cursor: pointer;
 }
 
-#saveName:hover {
+#renameName {
+    display: none;
+}
+
+#saveName:hover, #renameName:hover {
     background-color: #4a90d9;
     color: #ffffff;
 }

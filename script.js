@@ -277,6 +277,7 @@ modeButton.addEventListener("click", () => {
 const greeting = document.getElementById("greeting");
 const nameInput = document.getElementById("nameInput");
 const saveNameButton = document.getElementById("saveName");
+const renameNameButton = document.getElementById("renameName");
 
 function showGreeting() {
     const savedName = localStorage.getItem("name");
@@ -285,6 +286,9 @@ function showGreeting() {
         greeting.textContent = "Hello, " + savedName + "!";
         nameInput.style.display = "none";
         saveNameButton.style.display = "none";
+        renameNameButton.style.display = "inline-block";
+    } else {
+        renameNameButton.style.display = "none";
     }
 }
 
@@ -293,6 +297,14 @@ saveNameButton.addEventListener("click", () => {
     if (typed === "") return;
     localStorage.setItem("name", typed);
     showGreeting();
+});
+
+renameNameButton.addEventListener("click", () => {
+    nameInput.value = localStorage.getItem("name") || "";
+    nameInput.style.display = "inline-block";
+    saveNameButton.style.display = "inline-block";
+    renameNameButton.style.display = "none";
+    nameInput.focus();
 });
 
 nameInput.addEventListener("keydown", (event) => {
