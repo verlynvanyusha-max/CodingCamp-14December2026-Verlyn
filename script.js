@@ -15,7 +15,8 @@ updateTime();
 
 // Focus Timer (keeps running across refresh, saved in localStorage)
 let minutes = Number(localStorage.getItem("minutes")) || 25;
-let secondsLeft = minutes * 60;
+let secondsSet = Number(localStorage.getItem("secondsSet")) || 0;
+let secondsLeft = minutes * 60 + secondsSet;
 let timerId = null;
 let running = localStorage.getItem("running") === "1";
 let endTime = Number(localStorage.getItem("endTime")) || 0;
@@ -34,6 +35,7 @@ function showTimer() {
 
 function saveTimer() {
     localStorage.setItem("minutes", String(minutes));
+    localStorage.setItem("secondsSet", String(secondsSet));
     localStorage.setItem("secondsLeft", String(secondsLeft));
     localStorage.setItem("running", running ? "1" : "0");
     if (running) {
@@ -71,7 +73,7 @@ startButton.addEventListener("click", startTimer);
 pauseButton.addEventListener("click", stopTimer);
 resetButton.addEventListener("click", () => {
     stopTimer();
-    secondsLeft = minutes * 60;
+    secondsLeft = minutes * 60 + secondsSet;
     saveTimer();
     showTimer();
 });
@@ -338,18 +340,23 @@ nameInput.addEventListener("keydown", (event) => {
 
 showGreeting();
 
-// Change the timer length
+// Change the timer length: minutes plus seconds
 const minutesInput = document.getElementById("minutesInput");
+const secondsInput = document.getElementById("secondsInput");
 const setMinutesButton = document.getElementById("setMinutes");
 
 minutesInput.value = minutes;
+secondsInput.value = secondsSet;
 
 setMinutesButton.addEventListener("click", () => {
-    const typed = Number(minutesInput.value);
-    if (!typed || typed < 1) return;
-    minutes = typed;
+    const typedMinutes = Number(minutesInput.value) || 0;
+    const typedSeconds = Number(secondsInput.value) || 0;
+    if (typedMinutes < 0 || typedSeconds < 0 || typedSeconds > 59) return;
+    if (typedMinutes === 0 && typedSeconds === 0) return;
+    minutes = typedMinutes;
+    secondsSet = typedSeconds;
     stopTimer();
-    secondsLeft = minutes * 60;
+    secondsLeft = minutes * 60 + secondsSet;
     saveTimer();
     showTimer();
 });
